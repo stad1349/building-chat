@@ -16,17 +16,17 @@
 <div class="spin"></div>
 <p id="msg">連線中…</p>
 <script>
-  // 雲端設定檔網址（GitHub Gist 的 Raw 網址），換成你自己的。
-  const CONFIG_URL = 'https://gist.githubusercontent.com/YOUR_NAME/YOUR_GIST_ID/raw/building-chat.json';
-  fetch(CONFIG_URL + '?t=' + Date.now())
-    .then(r => r.json())
-    .then(d => {
-      if (d.server_url) location.replace(d.server_url);
-      else document.getElementById('msg').textContent = '目前無法連線，請稍後再試';
-    })
-    .catch(() => {
-      document.getElementById('msg').textContent = '目前無法連線，請稍後再試';
-    });
+// 雲端設定檔網址（GitHub Gist 的 Raw 網址），換成你自己的。
+const CONFIG_URL = 'https://gist.githubusercontent.com/stad1349/991068908dfa863bf83f8e1df43e3d51/raw/building-chat.json';
+fetch(CONFIG_URL + '?t=' + Date.now())
+  .then(r => r.json())
+  .then(d => {
+    if (d.server_url) location.replace(d.server_url);
+    else document.getElementById('msg').textContent = '目前無法連線，請稍後再試';
+  })
+  .catch(() => {
+    document.getElementById('msg').textContent = '目前無法連線，請稍後再試';
+  });
 </script>
 </body>
 </html>
