@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大樓聊天</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding-top: 20vh; background: #FFFBF7; color: #16324F; }
+  .spin { width: 44px; height: 44px; margin: 24px auto; border: 5px solid #ffd9bd;
+          border-top-color: #FF7A1A; border-radius: 50%; animation: r 0.9s linear infinite; }
+  @keyframes r { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<h2>大樓聊天</h2>
+<div class="spin"></div>
+<p id="msg">連線中…</p>
+<script>
+  // 雲端設定檔網址（GitHub Gist 的 Raw 網址），換成你自己的。
+  const CONFIG_URL = 'https://gist.githubusercontent.com/YOUR_NAME/YOUR_GIST_ID/raw/building-chat.json';
+  fetch(CONFIG_URL + '?t=' + Date.now())
+    .then(r => r.json())
+    .then(d => {
+      if (d.server_url) location.replace(d.server_url);
+      else document.getElementById('msg').textContent = '目前無法連線，請稍後再試';
+    })
+    .catch(() => {
+      document.getElementById('msg').textContent = '目前無法連線，請稍後再試';
+    });
+</script>
+</body>
+</html>
