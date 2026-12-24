@@ -24,7 +24,7 @@ button{background:#FF7A1A;color:#fff;border:0;border-radius:12px;font-size:18px;
 <button id="go" style="display:none">開啟大樓聊天</button>
 <p class="hint">要把圖示加到桌面，請在這一頁加入（瀏覽器選單 → 加入主畫面）。之後點桌面圖示會自動連到最新網址，後台重啟也不受影響。</p>
   <p style="margin-top:20px"><a href="https://github.com/stad1349/building-chat/releases/latest/download/building-chat.apk" style="display:inline-block;background:#34A853;color:#fff;font-size:18px;padding:14px 28px;border-radius:12px;text-decoration:none">Android 點這裡下載 App</a></p><p class="hint">下載後點開檔案安裝（第一次會問是否允許安裝這個來源，按允許）。</p>
-  <p style="margin-top:20px"><a href="building-chat.mobileconfig" style="display:inline-block;background:#FF7A1A;color:#fff;font-size:18px;padding:14px 28px;border-radius:12px;text-decoration:none">iPhone 點這裡安裝桌面圖示</a></p><p class="hint">下載後到「設定」→「已下載的描述檔」按安裝，桌面就會出現「大樓聊天」圖示。</p
+  <p style="margin-top:20px"><a href="building-chat.mobileconfig" style="display:inline-block;background:#FF7A1A;color:#fff;font-size:18px;padding:14px 28px;border-radius:12px;text-decoration:none">iPhone 點這裡安裝桌面圖示</a></p><p class="hint">下載後到「設定」→「已下載的描述檔」按安裝，桌面就會出現「大樓聊天」圖示。</p>
 </div>
 <script>
 var GIST='https://gist.githubusercontent.com/stad1349/991068908dfa863bf83f8e1df43e3d51/raw/building-chat.json';
@@ -39,9 +39,8 @@ async function load(){
     target=url+'/';
     var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
     if(standalone){ jump(); return; }
-    document.getElementById('msg').textContent='已連上大樓伺服器，5 秒後自動開啟…';
+    document.getElementById('msg').textContent='已連上大樓伺服器，請點下方按鈕開啟';
     var b=document.getElementById('go'); b.style.display='inline-block'; b.onclick=function(){jump();};
-    setTimeout(jump,5000);
   }catch(e){
     document.getElementById('msg').textContent='目前連不到大樓伺服器，請稍後再試一次。';
     var b=document.getElementById('go'); b.style.display='inline-block'; b.textContent='重試'; b.onclick=function(){location.reload();};
